@@ -351,13 +351,27 @@ const sceneBadgeBg = document.getElementById('sceneBadgeBg');
 const sceneBadgeText = document.getElementById('sceneBadgeText');
 const catchSparkles = document.getElementById('catchSparkles');
 
-/* ==================== 3. REAL-PHOTO PIP WINDOW LOGIC ==================== */
+/* ==================== 3. IMAGE FALLBACK HELPER + REAL-PHOTO PIP WINDOW LOGIC ==================== */
+/**
+ * Supports both `assets/xxx.jpg` (local workspace) and `xxx.jpg` (root upload on GitHub Pages)
+ * so photos always load regardless of whether images are inside `assets/` or repo root.
+ */
+function setPhotoWithFallback(imgEl, src, altText) {
+  imgEl.alt = altText || '';
+  imgEl.onerror = () => {
+    imgEl.onerror = null;
+    if (src.startsWith('assets/')) {
+      imgEl.src = src.replace(/^assets\//, '');
+    }
+  };
+  imgEl.src = src;
+}
+
 function showActionPiP(key, anchorPt) {
   const info = PIP_ACTION_DATA[key];
   if (!info) return;
 
-  pipPhoto.src = info.photo;
-  pipPhoto.alt = info.title;
+  setPhotoWithFallback(pipPhoto, info.photo, info.title);
   pipTitle.textContent = info.title;
   pipDesc.textContent = info.desc;
 
@@ -427,8 +441,7 @@ function renderCardContent(data, subtabIdx = 0) {
   compactCard.classList.toggle('no-photo', shouldHidePhoto);
   compactPhotoWrap.hidden = shouldHidePhoto;
   if (!shouldHidePhoto) {
-    detailPhoto.src = view.photo || data.photo;
-    detailPhoto.alt = data.name;
+    setPhotoWithFallback(detailPhoto, view.photo || data.photo, data.name);
   }
 
   detailStep.textContent = data.step;
