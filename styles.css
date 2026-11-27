@@ -70,7 +70,7 @@ body {
   z-index: 20;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 8px;
   pointer-events: none;
 }
@@ -223,19 +223,19 @@ body {
 /* ==================== PROMINENT ON-SCENE GUIDE CALLOUTS ==================== */
 .scene-guide-top {
   position: absolute;
-  top: calc(58px + var(--safe-top));
+  top: calc(12px + var(--safe-top));
   left: 12px;
-  z-index: 18;
+  z-index: 21;
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 6px 12px;
+  padding: 6px 11px;
   border-radius: 999px;
   background: #fff9e8;
   color: #1b1922;
   border: 2px solid #1b1922;
   box-shadow: 2px 3px 0 rgba(27, 25, 34, 0.32);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.02em;
   pointer-events: none;
