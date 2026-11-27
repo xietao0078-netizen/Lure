@@ -858,6 +858,7 @@ function renderActionConsole() {
   const stepNum = state.actionStep + 1;
   actionStepPill.textContent = `步骤 ${stepNum}/8`;
   actionStatusText.textContent = ACTION_PROMPTS[state.actionStep] || ACTION_PROMPTS[0];
+  sceneStage.classList.toggle('is-animating-cast', state.isAnimating);
 
   actionButtons.forEach((btn, idx) => {
     const isDone = idx < state.actionStep;
@@ -1327,7 +1328,33 @@ actionButtons.forEach((btn) => {
   });
 });
 
-// Initialize clean articulated pose & UI state on first load
+// Generate lightweight static 128x128 35mm film grain texture once on load (zero per-frame mobile overhead!)
+function initFastFilmGrain() {
+  const grainEl = document.getElementById('vhsFilmGrain');
+  if (!grainEl) return;
+  try {
+    const c = document.createElement('canvas');
+    c.width = 128;
+    c.height = 128;
+    const ctx = c.getContext('2d');
+    const imgData = ctx.createImageData(128, 128);
+    const d = imgData.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const v = (Math.random() * 255) | 0;
+      d[i] = v;
+      d[i + 1] = v;
+      d[i + 2] = v;
+      d[i + 3] = 52;
+    }
+    ctx.putImageData(imgData, 0, 0);
+    grainEl.style.backgroundImage = `url(${c.toDataURL('image/png')})`;
+  } catch (_) {
+    // Graceful no-op if canvas unavailable
+  }
+}
+
+// Initialize clean articulated pose, fast grain texture & UI state on first load
+initFastFilmGrain();
 resetSceneToInitial();
 updateProgressUI();
 renderActionConsole();

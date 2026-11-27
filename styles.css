@@ -84,13 +84,11 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 12px 7px 10px;
+  padding: 7px 13px 7px 10px;
   border-radius: 999px;
-  background: var(--glass-light);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 6px 20px rgba(17, 50, 66, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: rgba(255, 252, 244, 0.94);
+  box-shadow: 0 4px 14px rgba(17, 40, 56, 0.16);
+  border: 1.5px solid rgba(27, 25, 34, 0.16);
 }
 
 .brand-dot {
@@ -104,17 +102,10 @@ body {
 
 .brand-text h1 {
   margin: 0;
-  font-size: 13.5px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 800;
   line-height: 1.15;
   color: var(--ink-primary);
-}
-
-.brand-text p {
-  margin: 1px 0 0;
-  font-size: 10px;
-  color: var(--ink-secondary);
-  line-height: 1.1;
 }
 
 .hud-actions {
@@ -129,18 +120,16 @@ body {
   gap: 4px;
   padding: 6px 10px;
   border-radius: 999px;
-  background: var(--glass-dark);
+  background: rgba(16, 36, 48, 0.9);
   color: #ffffff;
   font-size: 11px;
   font-weight: 600;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 6px 18px rgba(13, 41, 56, 0.22);
+  box-shadow: 0 4px 14px rgba(13, 41, 56, 0.22);
   transition: background 0.25s ease;
 }
 
 .progress-pill.completed {
-  background: rgba(34, 139, 86, 0.92);
+  background: rgba(34, 139, 86, 0.95);
 }
 
 .progress-count {
@@ -156,16 +145,14 @@ body {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  background: var(--glass-light);
+  border: 1.5px solid rgba(27, 25, 34, 0.16);
+  background: rgba(255, 252, 244, 0.94);
   color: var(--ink-primary);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 6px 18px rgba(17, 50, 66, 0.12);
+  box-shadow: 0 4px 14px rgba(17, 40, 56, 0.15);
   transition: transform 0.16s ease, background 0.2s ease, color 0.2s ease;
 }
 
@@ -179,7 +166,7 @@ body {
   border-color: rgba(255, 255, 255, 0.25);
 }
 
-/* ==================== MAIN SVG SCENE + LATE-90s FILM GRAIN & VHS OVERLAYS ==================== */
+/* ==================== MAIN SVG SCENE + 60FPS GPU-COMPOSITED 90s FILM & VHS OVERLAYS ==================== */
 .scene-stage {
   position: relative;
   width: 100%;
@@ -193,49 +180,76 @@ body {
   width: 100%;
   height: 100%;
   display: block;
-  /* Subtle warm analog 90s telecine color grading & gentle softness */
-  filter: contrast(0.97) saturate(0.94) sepia(0.08);
 }
 
-/* Organic 35mm film grain layer (strictly pointer-events: none so all clicks pass cleanly!) */
+/* Pre-baked 128x128 canvas film grain (0ms per-frame GPU composite, zero SVG turbulence cost!) */
 .vhs-film-grain {
   position: absolute;
-  inset: -4%;
+  inset: 0;
   z-index: 8;
   pointer-events: none;
-  opacity: 0.2;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.95'/%3E%3C/svg%3E");
-  background-size: 160px 160px;
-  animation: filmGrainJitter 0.36s steps(3) infinite;
+  opacity: 0.16;
+  background-repeat: repeat;
+  background-size: 128px 128px;
+  transform: translateZ(0);
 }
 
-/* Subtle VHS horizontal scanline sheen + soft warm analog CRT vignette */
+/* Static GPU-composited VHS soft scanlines + subtle RGB chromatic edge tint + analog vignette */
 .vhs-analog-overlay {
   position: absolute;
   inset: 0;
   z-index: 9;
   pointer-events: none;
+  transform: translateZ(0);
+  box-shadow:
+    inset 1.5px 0 0 rgba(255, 72, 72, 0.16),
+    inset -1.5px 0 0 rgba(64, 210, 255, 0.16);
   background:
     repeating-linear-gradient(
       to bottom,
-      rgba(255, 248, 232, 0.03) 0px,
-      rgba(255, 248, 232, 0.03) 1px,
-      rgba(16, 22, 32, 0.065) 2px,
-      rgba(16, 22, 32, 0.065) 3px
+      rgba(255, 248, 232, 0.025) 0px,
+      rgba(255, 248, 232, 0.025) 1px,
+      rgba(16, 22, 32, 0.055) 2px,
+      rgba(16, 22, 32, 0.055) 3px
     ),
     radial-gradient(
       ellipse at 50% 44%,
-      rgba(255, 246, 220, 0) 56%,
-      rgba(22, 24, 34, 0.26) 100%
+      rgba(255, 244, 214, 0.03) 0%,
+      rgba(255, 246, 220, 0) 58%,
+      rgba(22, 20, 32, 0.24) 100%
     );
 }
 
-@keyframes filmGrainJitter {
-  0% { transform: translate(0, 0); }
-  33% { transform: translate(-1.2%, 0.8%); }
-  66% { transform: translate(0.9%, -1%); }
-  100% { transform: translate(0, 0); }
+/* ==================== PROMINENT ON-SCENE GUIDE CALLOUTS ==================== */
+.scene-guide-top {
+  position: absolute;
+  top: calc(58px + var(--safe-top));
+  left: 12px;
+  z-index: 18;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #fff9e8;
+  color: #1b1922;
+  border: 2px solid #1b1922;
+  box-shadow: 2px 3px 0 rgba(27, 25, 34, 0.32);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.guide-badge-icon {
+  font-size: 13px;
+  line-height: 1;
+}
+
+.scene-stage.is-cast-mode .scene-guide-top {
+  opacity: 0;
+  transform: translateY(-6px);
 }
 
 .tackle-part {
@@ -340,16 +354,14 @@ body {
   width: 196px;
   z-index: 26;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 2px solid rgba(255, 245, 218, 0.95);
-  box-shadow: 0 14px 34px rgba(10, 32, 46, 0.32);
+  background: rgba(255, 252, 246, 0.97);
+  border: 2px solid #1b1922;
+  box-shadow: 3px 5px 0 rgba(20, 22, 30, 0.34);
   overflow: hidden;
   transform: translateY(-10px) scale(0.88);
   opacity: 0;
   pointer-events: none;
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
 }
 
 .pip-window.is-open {
@@ -382,12 +394,10 @@ body {
   gap: 5px;
   padding: 2px 7px;
   border-radius: 999px;
-  background: rgba(12, 31, 42, 0.78);
+  background: rgba(12, 31, 42, 0.86);
   color: #ffffff;
   font-size: 9.5px;
   font-weight: 700;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
 }
 
 .pip-live-dot {
@@ -500,6 +510,17 @@ body {
 .weed-sway-a { transform-origin: 290px 816px; animation: weedSway 5.5s ease-in-out infinite; }
 .bubbles-rise { animation: bubbleRise 5.2s ease-in-out infinite; }
 
+/* Pause ambient decorative loops during active casting animations for buttery 60fps on mobile */
+.scene-stage.is-animating-cast .cloud-drift-slow,
+.scene-stage.is-animating-cast .cloud-drift-slower,
+.scene-stage.is-animating-cast .water-wave-shift,
+.scene-stage.is-animating-cast .weed-sway-a,
+.scene-stage.is-animating-cast .bubbles-rise,
+.scene-stage.is-animating-cast .fish-swim-2,
+.scene-stage.is-animating-cast .hotspot-beacon-ring {
+  animation-play-state: paused;
+}
+
 /* ==================== SEQUENTIAL ACTION CONSOLE (BOTTOM) ==================== */
 .action-console {
   position: absolute;
@@ -509,12 +530,32 @@ body {
   z-index: 25;
   padding: 10px 10px 9px;
   border-radius: 20px;
-  background: rgba(11, 31, 43, 0.85);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 12px 32px rgba(6, 20, 28, 0.36);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+  background: rgba(14, 30, 42, 0.93);
+  border: 1.5px solid rgba(255, 242, 214, 0.24);
+  box-shadow: 0 10px 28px rgba(6, 16, 24, 0.38);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+/* Prominent Floating Ribbon directly above casting controls */
+.console-guide-ribbon {
+  position: absolute;
+  top: -32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f5b342 0%, #e06534 100%);
+  color: #ffffff;
+  border: 2px solid #1b1922;
+  box-shadow: 2px 3px 0 rgba(20, 20, 28, 0.38);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 .action-console.is-hidden {
@@ -645,17 +686,15 @@ body {
   min-height: 215px;
   display: flex;
   flex-direction: column;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(255, 253, 248, 0.98);
   border-radius: 22px;
-  border: 1px solid rgba(255, 255, 255, 0.92);
-  box-shadow: 0 12px 38px rgba(8, 28, 40, 0.34);
+  border: 2px solid rgba(27, 25, 34, 0.16);
+  box-shadow: 0 12px 32px rgba(8, 24, 36, 0.34);
   overflow: hidden;
   transform: translateY(115%);
   opacity: 0;
   pointer-events: none;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
 }
 
 .compact-card.is-open {
